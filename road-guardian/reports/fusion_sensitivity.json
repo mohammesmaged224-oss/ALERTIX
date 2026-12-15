@@ -1,0 +1,144 @@
+{
+  "ablation": {
+    "calm_road": {
+      "all_sources": {
+        "score": 1.3,
+        "level": "normal"
+      },
+      "without_road_context": {
+        "score": 0.0,
+        "level": "normal"
+      },
+      "without_collision_vision": {
+        "score": 1.3,
+        "level": "normal"
+      },
+      "without_driving_behavior": {
+        "score": 1.3,
+        "level": "normal"
+      },
+      "without_reported_incident_text": {
+        "score": 1.3,
+        "level": "normal"
+      }
+    },
+    "tailgating_in_rain": {
+      "all_sources": {
+        "score": 44.4,
+        "level": "warning"
+      },
+      "without_road_context": {
+        "score": 36.0,
+        "level": "warning"
+      },
+      "without_collision_vision": {
+        "score": 44.4,
+        "level": "warning"
+      },
+      "without_driving_behavior": {
+        "score": 13.0,
+        "level": "normal"
+      },
+      "without_reported_incident_text": {
+        "score": 44.4,
+        "level": "warning"
+      }
+    },
+    "lane_departure_at_night": {
+      "all_sources": {
+        "score": 62.0,
+        "level": "danger"
+      },
+      "without_road_context": {
+        "score": 49.9,
+        "level": "warning"
+      },
+      "without_collision_vision": {
+        "score": 59.8,
+        "level": "warning"
+      },
+      "without_driving_behavior": {
+        "score": 28.0,
+        "level": "warning"
+      },
+      "without_reported_incident_text": {
+        "score": 62.0,
+        "level": "danger"
+      }
+    },
+    "crash_on_desert_road": {
+      "all_sources": {
+        "score": 96.2,
+        "level": "crash"
+      },
+      "without_road_context": {
+        "score": 96.2,
+        "level": "crash"
+      },
+      "without_collision_vision": {
+        "score": 28.3,
+        "level": "warning"
+      },
+      "without_driving_behavior": {
+        "score": 96.2,
+        "level": "crash"
+      },
+      "without_reported_incident_text": {
+        "score": 96.2,
+        "level": "crash"
+      }
+    }
+  },
+  "weight_robustness": [
+    {
+      "weights_scaled": "-50%",
+      "levels": {
+        "calm_road": "normal",
+        "tailgating_in_rain": "normal",
+        "lane_departure_at_night": "warning",
+        "crash_on_desert_road": "crash"
+      },
+      "same_levels_as_baseline": false
+    },
+    {
+      "weights_scaled": "-25%",
+      "levels": {
+        "calm_road": "normal",
+        "tailgating_in_rain": "warning",
+        "lane_departure_at_night": "warning",
+        "crash_on_desert_road": "crash"
+      },
+      "same_levels_as_baseline": false
+    },
+    {
+      "weights_scaled": "baseline",
+      "levels": {
+        "calm_road": "normal",
+        "tailgating_in_rain": "warning",
+        "lane_departure_at_night": "danger",
+        "crash_on_desert_road": "crash"
+      },
+      "same_levels_as_baseline": true
+    },
+    {
+      "weights_scaled": "+25%",
+      "levels": {
+        "calm_road": "normal",
+        "tailgating_in_rain": "warning",
+        "lane_departure_at_night": "danger",
+        "crash_on_desert_road": "crash"
+      },
+      "same_levels_as_baseline": true
+    },
+    {
+      "weights_scaled": "+50%",
+      "levels": {
+        "calm_road": "normal",
+        "tailgating_in_rain": "danger",
+        "lane_departure_at_night": "danger",
+        "crash_on_desert_road": "crash"
+      },
+      "same_levels_as_baseline": false
+    }
+  ]
+}

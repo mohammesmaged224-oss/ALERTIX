@@ -1,0 +1,23 @@
+{
+  "pre_trip_risk": {
+    "status": "recorded",
+    "model": {"ar": "تجميعة Gradient Boosting بقيود monotonic وميزات مهندَسة", "en": "Gradient boosting with monotonic constraints and engineered features"},
+    "data": {"ar": "Kaggle Playground S5E10 (اصطناعية)، 514 ألف صف بعد إزالة المكرر، ظروف ما قبل الرحلة فقط", "en": "Kaggle Playground S5E10 (synthetic), 514k rows after deduplication, pre-trip conditions only"},
+    "metrics": {"R²": 0.860, "RMSE": 0.062, "MAE": 0.048, "3-level accuracy": 0.794, "macro-F1": 0.797},
+    "note": {"ar": "شُيل num_reported_accidents لأنه مشتق من الـ target (R² ‏0.886 بوجوده). القيود monotonic كلّفت 0.005 R² مقابل منحنيات منطقية. الموديل الخطي الاحتياطي: R² ‏0.858.", "en": "num_reported_accidents was removed because it is derived from the target (R² 0.886 with it). The monotonic constraints cost 0.005 R² in exchange for sensible curves. Linear fallback: R² 0.858."}
+  },
+  "incident_text_severity": {
+    "status": "recorded",
+    "model": {"ar": "TF-IDF + Logistic Regression مع offsets لكل فئة (نوت بوك الفريق)", "en": "TF-IDF + Logistic Regression with per-class offsets (team notebook)"},
+    "data": {"ar": "US Accidents: الوصف ← الـ Severity، حوالي 612 ألف صف في الاختبار", "en": "US Accidents: Description to Severity, about 612k test rows"},
+    "metrics": {"macro-F1": 0.796, "accuracy": 0.932},
+    "note": {"ar": "أداء كل Source لسه ما اتقاسش. في تجربة سابقة بعينة 5% كان Macro-F1 جوّه كل Source حوالي 0.60 مقابل 0.73 إجمالي، فالرقم الإجمالي غالبًا يبالغ.", "en": "Per-source performance has not been measured yet. In an earlier 5% experiment macro-F1 within each source was about 0.60 vs 0.73 overall, so the overall number likely overstates content-based skill."}
+  },
+  "dashcam_collision": {
+    "status": "pending",
+    "model": {"ar": "لم يُدرَّب بعد", "en": "not trained yet"},
+    "data": {"ar": "Car Crash or Collision Prediction Dataset (Kaggle)، 10 آلاف إطار، عدم توازن 80/20", "en": "Car Crash or Collision Prediction Dataset (Kaggle), 10k frames, 80/20 imbalance"},
+    "metrics": {},
+    "note": {"ar": "شغّل نوت بوك تدريب الداشكام وسجّل Recall وPrecision وROC-AUC هنا.", "en": "Run the dashcam training notebook and record collision recall, precision and ROC-AUC here."}
+  }
+}

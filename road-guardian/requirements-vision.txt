@@ -1,0 +1,4 @@
+# Needed only for the dashcam collision classifier (collision_classifier.pt) and video analysis.
+torch>=2.1
+torchvision>=0.16
+opencv-python-headless>=4.8

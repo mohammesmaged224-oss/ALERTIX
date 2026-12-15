@@ -1,0 +1,47 @@
+{
+  "scikit_learn_version": "1.9.1",
+  "monotonic_constraints": true,
+  "validation": {
+    "MAE": 0.04814096388790635,
+    "RMSE": 0.06227385550181523,
+    "R2": 0.8605247615118912
+  },
+  "test": {
+    "MAE": 0.048232504597597925,
+    "RMSE": 0.06246849612385457,
+    "R2": 0.8595288713430718
+  },
+  "test_three_level": {
+    "accuracy": 0.7944201227883844,
+    "macro_f1": 0.7971089955825236
+  },
+  "curvature_sweep_non_decreasing": true,
+  "rows_after_dedup": 514704,
+  "features": [
+    "curvature",
+    "speed_limit",
+    "num_lanes",
+    "high_speed",
+    "night",
+    "dim",
+    "foggy",
+    "rainy",
+    "bad_weather",
+    "holiday",
+    "public_road",
+    "road_signs_present",
+    "school_season",
+    "road_rural",
+    "road_urban",
+    "time_morning",
+    "time_evening",
+    "curv_sq",
+    "curv_x_night",
+    "curv_x_highspeed",
+    "curv_x_badweather",
+    "night_x_highspeed",
+    "night_x_badweather",
+    "highspeed_x_badweather",
+    "n_risk_flags"
+  ]
+}

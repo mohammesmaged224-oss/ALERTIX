@@ -1,0 +1,72 @@
+# Road Guardian: every tunable number lives here (no magic numbers in the code).
+
+artifacts:
+  pre_trip_risk_gradient_boosting: models/pre_trip_risk/pre_trip_risk_model.joblib
+  pre_trip_risk_linear_fallback: models/pre_trip_risk/pre_trip_risk_linear_fallback.json
+  dashcam_collision_classifier: models/dashcam_vision/collision_classifier.pt
+  incident_text_severity_model: models/incident_text/incident_severity_model.joblib
+
+fusion:
+  # Each source becomes a 0..1 "danger component". Components are combined with a
+  # noisy-OR:  score = 100 * (1 - prod(1 - component_i)).  Any strong source can raise the
+  # alarm on its own, several moderate sources add up, and the result is easy to explain.
+  road_context_weight: 0.30            # a risky road alone can never produce more than ~30
+  collision_vision_noise_floor: 0.10   # frame probabilities below this are treated as 0
+  collision_vision_weight: 0.95
+  reported_incident_text_weight: 0.25  # weight of P(traffic impact severity >= 3) from the text model
+  driving_behavior_weights:            # danger of a behavior at full confidence
+    none: 0.0
+    tailgating: 0.40
+    lane_departure: 0.55
+    harsh_braking: 0.35
+    drowsy_driving: 0.55
+  level_thresholds:
+    warning: 25
+    danger: 60
+  crash_confirmation:
+    probability_threshold: 0.80        # a frame "votes" for a crash above this probability
+    window_size: 3                     # look at the last N frames
+    frames_required: 2                 # ...and require this many votes
+    single_frame_threshold: null       # null = never confirm a crash from ONE frame (a lone false positive must not call emergency services)
+    minimum_crash_score: 85            # score floor once a crash is confirmed
+  actions_by_level:
+    normal: [display_risk_score]
+    warning: [display_risk_score, alert_driver_soft]
+    danger: [display_risk_score, alert_driver_strong]
+    crash: [display_risk_score, alert_driver_strong, generate_incident_report, notify_emergency_and_insurance]
+
+driving_behavior_rules:                # behaviors are computed from vehicle measurements (radar/OBD/lane camera), not from images
+  tailgating_headway_safe_s: 1.5       # time gap to the vehicle ahead >= this -> no tailgating
+  tailgating_headway_critical_s: 0.5   # <= this -> full confidence
+  tailgating_minimum_speed_kmh: 30     # ignore very low speeds (queues)
+  lane_offset_safe_m: 0.5              # distance from the lane center <= this -> normal
+  lane_offset_critical_m: 1.2          # >= this -> full confidence
+  harsh_braking_safe_mps2: 3.0
+  harsh_braking_critical_mps2: 6.0
+
+emergency_response:
+  notification_cooldown_seconds: 300   # do not re-send for the same incident
+  recipients:
+    emergency_service: emergency-dispatch@example.org
+    insurance_company: claims@example-insurance.org
+  outbox_directory: outputs/emergency_outbox
+  incident_log_path: outputs/incident_log.sqlite3
+
+user_interface:
+  default_language: ar                 # ar or en
+  risk_level_labels:
+    ar: {normal: طبيعي, warning: تحذير, danger: خطر, crash: تصادم}
+    en: {normal: Normal, warning: Warning, danger: Danger, crash: Crash}
+  driver_messages:
+    normal:
+      ar: لا يوجد إجراء. الطريق آمن، ويُعرض مؤشر الخطر فقط.
+      en: No action needed. Conditions are safe; only the risk score is displayed.
+    warning:
+      ar: "تنبيه: خطر متزايد، خفف السرعة وزوّد المسافة."
+      en: "Caution: rising risk. Reduce speed and increase following distance."
+    danger:
+      ar: "خطر! تدخّل فوري: خفف السرعة الآن وثبّت مسارك."
+      en: "Danger! Slow down now and hold your lane."
+    crash:
+      ar: تم رصد تصادم. جارٍ إنشاء تقرير وإرسال إشعار للطوارئ والتأمين.
+      en: Collision detected. Generating a report and notifying emergency services and insurance.

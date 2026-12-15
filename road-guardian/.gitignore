@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# data and heavy artifacts stay out of Git (see models/README.md)
+data/
+mlruns/
+models/dashcam_vision/*.pt
+models/incident_text/*.joblib
+models/incident_text/*.pkl
+# small pre-trip models are kept so the demo runs out of the box:
+!models/pre_trip_risk/
+
+# generated at runtime
+outputs/*.sqlite3
+*.sqlite3
+outputs/emergency_outbox/*
+!outputs/emergency_outbox/.gitkeep

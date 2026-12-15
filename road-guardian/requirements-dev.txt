@@ -1,0 +1,5 @@
+# Tests, analysis scripts and the CV training notebook.
+-r requirements.txt
+pytest>=7.4
+matplotlib>=3.7
+openpyxl>=3.1

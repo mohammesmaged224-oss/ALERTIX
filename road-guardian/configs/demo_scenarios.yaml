@@ -1,0 +1,64 @@
+# Demo scenarios.
+#  * road_conditions -> the REAL pre-trip risk model.
+#  * measurements    -> vehicle measurements (speed, gap to the vehicle ahead, lane offset, braking) that the
+#                       driving-behavior RULES turn into tailgating / lane departure / harsh braking.
+#  * collision_probability and scripted text severity -> SCRIPTED (no dashcam video in the demo); marked as simulated.
+scenarios:
+  - id: calm_road
+    title: {ar: "طريق هادي", en: "Calm road"}
+    description:
+      ar: "قيادة نهارية على شارع داخلي في طقس صافٍ، والمسافة عن العربية اللي قدامك آمنة."
+      en: "Daytime driving on a city street in clear weather with a safe gap to the vehicle ahead."
+    context: {road_name: "الدائري - القاهرة", road_name_en: "Ring Road, Cairo", vehicle_id: "VEH-101", start: "2026-12-04T11:20:00"}
+    road_conditions: {road_type: urban, num_lanes: 2, curvature: 0.10, speed_limit: 35, lighting: daylight, weather: clear, time_of_day: morning}
+    frames:
+      - {seconds: 0, collision_probability: 0.01, measurements: {speed_kmh: 40, gap_m: 40, lane_offset_m: 0.1, deceleration_mps2: 0.5}}
+
+  - id: tailgating_in_rain
+    title: {ar: "اقتراب زيادة في المطر", en: "Tailgating in the rain"}
+    description:
+      ar: "طريق سريع وقت المغرب والمطر. السرعة 90 كم/س والمسافة عن العربية اللي قدامك 15 متر (زمن 0.6 ثانية)."
+      en: "Highway at dusk in rain. 90 km/h with a 15 m gap to the vehicle ahead (0.6 s headway)."
+    context: {road_name: "طريق القاهرة - الإسكندرية الصحراوي", road_name_en: "Cairo-Alexandria Desert Road", vehicle_id: "VEH-102", start: "2026-12-04T18:25:00"}
+    road_conditions: {road_type: highway, num_lanes: 3, curvature: 0.50, speed_limit: 60, lighting: dim, weather: rainy, time_of_day: evening}
+    frames:
+      - {seconds: 0, collision_probability: 0.10, measurements: {speed_kmh: 90, gap_m: 15, lane_offset_m: 0.2, deceleration_mps2: 0.5}}
+
+  - id: lane_departure_at_night
+    title: {ar: "خروج عن المسار ليلًا", en: "Lane departure at night"}
+    description:
+      ar: "منحنى حاد ليلًا والطريق مبلل، والعربية بتنحرف 1.1 متر عن منتصف مسارها."
+      en: "Sharp curve at night on a wet road; the vehicle drifts 1.1 m from the lane center."
+    context: {road_name: "الطريق الإقليمي", road_name_en: "Regional Ring Road", vehicle_id: "VEH-103", start: "2026-12-04T23:10:00"}
+    road_conditions: {road_type: highway, num_lanes: 2, curvature: 0.85, speed_limit: 70, lighting: night, weather: rainy, time_of_day: evening}
+    frames:
+      - {seconds: 0, collision_probability: 0.15, measurements: {speed_kmh: 100, gap_m: 60, lane_offset_m: 1.1, deceleration_mps2: 0.3}}
+
+  - id: crash_on_desert_road
+    title: {ar: "تصادم على الطريق الصحراوي", en: "Crash on the desert road"}
+    description:
+      ar: "سيناريو زمني: اقتراب زيادة ثم تصادم. التأكيد بيحتاج أكتر من إطار، وبعدها يتكتب التقرير ويتبعت الإشعار."
+      en: "Timeline: tailgating, then a collision. Confirmation needs several frames, then the report and notification follow."
+    context: {road_name: "طريق القاهرة - الإسكندرية الصحراوي", road_name_en: "Cairo-Alexandria Desert Road", vehicle_id: "VEH-104", start: "2026-12-04T18:39:50"}
+    road_conditions: {road_type: highway, num_lanes: 3, curvature: 0.50, speed_limit: 60, lighting: dim, weather: rainy, time_of_day: evening}
+    frames:
+      - {seconds: 0,  collision_probability: 0.03, measurements: {speed_kmh: 90, gap_m: 17.5, lane_offset_m: 0.2, deceleration_mps2: 0.5}}
+      - {seconds: 2,  collision_probability: 0.05, measurements: {speed_kmh: 90, gap_m: 16.3, lane_offset_m: 0.2, deceleration_mps2: 0.5}}
+      - {seconds: 4,  collision_probability: 0.12, measurements: {speed_kmh: 90, gap_m: 15.0, lane_offset_m: 0.3, deceleration_mps2: 1.0}}
+      - {seconds: 6,  collision_probability: 0.35, measurements: {speed_kmh: 90, gap_m: 15.0, lane_offset_m: 0.3, deceleration_mps2: 2.0}}
+      - {seconds: 8,  collision_probability: 0.86, measurements: {speed_kmh: 85, gap_m: 6.0, lane_offset_m: 0.4, deceleration_mps2: 5.0}}
+      - seconds: 10
+        collision_probability: 0.89
+        measurements: {speed_kmh: 8, lane_offset_m: 0.4, deceleration_mps2: 7.5}
+        incident_description: "Accident on Cairo - Alexandria Desert Road. Right lane blocked. Expect delays."
+        scripted_severity_probabilities: {1: 0.02, 2: 0.28, 3: 0.55, 4: 0.15}
+      - seconds: 12
+        collision_probability: 0.94
+        measurements: {speed_kmh: 0, lane_offset_m: 0.4, deceleration_mps2: 0.0}
+        incident_description: "Accident on Cairo - Alexandria Desert Road. Right lane blocked. Expect delays."
+        scripted_severity_probabilities: {1: 0.02, 2: 0.28, 3: 0.55, 4: 0.15}
+      - seconds: 14
+        collision_probability: 0.95
+        measurements: {speed_kmh: 0, lane_offset_m: 0.4, deceleration_mps2: 0.0}
+        incident_description: "Accident on Cairo - Alexandria Desert Road. Right lane blocked. Expect delays."
+        scripted_severity_probabilities: {1: 0.02, 2: 0.28, 3: 0.55, 4: 0.15}
