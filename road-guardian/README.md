@@ -138,6 +138,12 @@ See [`docs/limitations.md`](docs/limitations.md) before presenting any number.
 * US Accidents (Moosavi et al.): CC BY-NC-SA 4.0, **non-commercial**: this is a learning prototype, not a product.
 * Kaggle Playground Series S5E10 and the Kaggle car-crash dataset: follow their Kaggle terms.
 
-## Team
+## 👥 Team Members
 
-Graduation project, DEPI. *(Add team members and roles here.)*
+**DEPI Graduation Project – AI & Data Science Track**
+
+- Mohamed Maged
+- Amr Samy
+- Eslam Adel
+- Shahd Elgouhary
+- Ahmed Soliman
